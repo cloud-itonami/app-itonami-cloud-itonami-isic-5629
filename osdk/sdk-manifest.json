@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-562-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5629",
+  "ontologySha256": "072192f0b3087200cdaa3604efccae82f3f5c4ce286f23ec1fa5f1aa535a91fb",
+  "ontologyMetadataSha256": "4ebd2b0eea3896083b4293594724cece145776084ea1748d437df80617438df2",
+  "sdkTreeSha256": "2186862868a13525589b5adb7a873076f81e591d191350a8b7bdd4fbe1cdd6ec",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f52b1310450c8226574885939e4648c593d6d73a4e278728d601fbd7be895235"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "35d65ff303aa953426b34f9e65491e6ecd4cf83676965599bff0e17b0119492f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e719f18674b172b34ec5f0b9b778158d04b4968a36c107b6ac76bba14aaec51a"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateSupplyOrder.ts",
+      "sha256": "cb58a7063c935db4790abdf4b93f321ffde82279c6a31ef77e0dd2ff5500e12e"
+    },
+    {
+      "path": "sdk/ontology/actions/flagFoodSafetyConcern.ts",
+      "sha256": "97a7fd76f65b69f17239e5277159b81ee4b037090993dd1a58529972c476e8d0"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeServiceOperation.ts",
+      "sha256": "63d8b6ca2b436a12110f372aefc0cce35c1c0eaaabe2bd5a4d83b1946412a182"
+    },
+    {
+      "path": "sdk/ontology/actions/registerServiceFacility.ts",
+      "sha256": "fbe668c4c585cdabb99a76b4f05f0186edc67e98483004cf8b4a3bc1f41c7c98"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernorDecision.ts",
+      "sha256": "b84b87f23a9aa174f26d5dfeaec89773cca7546f060196e854612ac3527aac07"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyServiceContract.ts",
+      "sha256": "176c81767056bcc640874ff3176ed49b04324680e2a166d8cd41866666a3a398"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4c43bd8e35f9d664aa522569c8af4b4ea3c9d73c6f0e45b05661e700f210cf54"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2de60945fb76be0bf9cd611d1e96dcfc936ed3fa2902a204fb9f5a3fc5c045a6"
+    },
+    {
+      "path": "sdk/ontology/objects/FoodSafetyConcern.ts",
+      "sha256": "680d5c9e9855a7474c9b091ca65fb332ddb1648d27c76d6ed95e5251820d695d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "c94d0cc9273c77b6a4a47ab09b9f75b78934c40ce1ebd9a09d734400c10f23b5"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceContract.ts",
+      "sha256": "06441ea76e7a8bc11a2923efe14c467be9ba7bee78d190a398328b9c4de0d0f7"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceFacility.ts",
+      "sha256": "058251b2d19c29d7152c96e8c594b2e5ebd72cffb44d0e8d94a3bdb5195f6445"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceOperation.ts",
+      "sha256": "564689c165a56fdbf4eb213153a7e79fe702a181d9b58003a1bf23bd50ff61ce"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "29bdcb3cf2aeb2ab060b1785882b1371284e1213652cf3384fbd369695fe8871"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

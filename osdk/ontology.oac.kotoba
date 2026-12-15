@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5629
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.institutionalfoodserviceops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5629")
+  (:iri-base "https://itonami.cloud/ns/institutional-food-service-ops#")
+
+  (class :institutional-food-service-ops/ServiceFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/facilityName :institutional-food-service-ops/facilityType :institutional-food-service-ops/contractId :institutional-food-service-ops/isVerified :institutional-food-service-ops/registrationTimestamp :institutional-food-service-ops/capacitySeats])
+    (:invariant "An advisor's trust score may only increase through successful propose-advise-govern-decide cycles; no direct mutation of advisorTrustScore i")
+    (:meaning "Governs the advisor trust lifecycle through structured oversight"))
+
+  (class :institutional-food-service-ops/ServiceOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/operationType :institutional-food-service-ops/proposedEffect :institutional-food-service-ops/scheduledDate :institutional-food-service-ops/mealCount :institutional-food-service-ops/isCommitted :institutional-food-service-ops/commitTimestamp])
+    (:invariant "Only the four allowlisted operation types (log-service-record, schedule-service-operation, coordinate-supply-order, flag-food-safety-concern")
+    (:meaning "Enforces the closed set of permitted proposal operations"))
+
+  (class :institutional-food-service-ops/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/orderReference :institutional-food-service-ops/vendorName :institutional-food-service-ops/totalCost :institutional-food-service-ops/isAllergenVerified :institutional-food-service-ops/deliveryDate :institutional-food-service-ops/orderStatus])
+    (:invariant "Facility verification, :propose effect enforcement, and scope exclusion (no finalizing food-safety-clearance, overriding allergen-exclusion,")
+    (:meaning "Encapsulates the three permanent, un-overridable governor checks"))
+
+  (class :institutional-food-service-ops/FoodSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/concernType :institutional-food-service-ops/severityLevel :institutional-food-service-ops/isResolved :institutional-food-service-ops/flaggedTimestamp :institutional-food-service-ops/resolutionTimestamp :institutional-food-service-ops/affectedMealCount])
+    (:invariant "Every GovernorDecision must reference an audit-ledger entry; ledger entries are append-only and cannot be modified or deleted after creation")
+    (:meaning "Provides immutable traceability for every governor decision"))
+
+  (class :institutional-food-service-ops/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/decisionOutcome :institutional-food-service-ops/governorId :institutional-food-service-ops/advisorTrustScore :institutional-food-service-ops/decisionTimestamp :institutional-food-service-ops/isEscalated :institutional-food-service-ops/auditLedgerRef])
+    (:invariant "No action may set isAllergenVerified to true without a corresponding allergen-exclusion verification record; no action may override an exist")
+    (:meaning "Protects allergen-exclusion requirements from unauthorized override"))
+
+  (class :institutional-food-service-ops/ServiceContract
+    (:extends [:kotoba/Resource])
+    (:implements [:institutional-food-service-ops/DomainGovernedArtifact])
+    (:primary-key :institutional-food-service-ops/entityId)
+    (:required [:institutional-food-service-ops/entityId :institutional-food-service-ops/contractReference :institutional-food-service-ops/contractTermStart :institutional-food-service-ops/contractTermEnd :institutional-food-service-ops/isIndependentlyRegistered :institutional-food-service-ops/annualMealVolume :institutional-food-service-ops/governanceLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An institutional or contract food-service agreement that authorizes operations at a facility and must exist and be verified before any proposal is accepted."))
+
+  (relation :institutional-food-service-ops/facilityOperatesOperation
+    (:from :institutional-food-service-ops/ServiceFacility)
+    (:to :institutional-food-service-ops/ServiceOperation)
+    (:foreign-key :institutional-food-service-ops/entityId))
+
+  (relation :institutional-food-service-ops/facilityHasContract
+    (:from :institutional-food-service-ops/ServiceFacility)
+    (:to :institutional-food-service-ops/ServiceContract)
+    (:foreign-key :institutional-food-service-ops/entityId))
+
+  (relation :institutional-food-service-ops/operationTriggersSupplyOrder
+    (:from :institutional-food-service-ops/ServiceOperation)
+    (:to :institutional-food-service-ops/SupplyOrder)
+    (:foreign-key :institutional-food-service-ops/entityId))
+
+  (relation :institutional-food-service-ops/operationFlagsSafetyConcern
+    (:from :institutional-food-service-ops/ServiceOperation)
+    (:to :institutional-food-service-ops/FoodSafetyConcern)
+    (:foreign-key :institutional-food-service-ops/entityId))
+
+  (relation :institutional-food-service-ops/decisionGovernsOperation
+    (:from :institutional-food-service-ops/GovernorDecision)
+    (:to :institutional-food-service-ops/ServiceOperation)
+    (:foreign-key :institutional-food-service-ops/entityId))
+
+  (action :institutional-food-service-ops/register-service-facility
+    (:target :institutional-food-service-ops/ServiceFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new institutional food-service facility and initiates the independent verification workflow required by the governor's first HARD check."))
+
+  (action :institutional-food-service-ops/propose-service-operation
+    (:target :institutional-food-service-ops/ServiceOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new service operation proposal through the closed allowlist with :propose effect, routing it to the governor for evaluation."))
+
+  (action :institutional-food-service-ops/coordinate-supply-order
+    (:target :institutional-food-service-ops/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and coordinates a supply order linked to a service operation, enforcing allergen-exclusion verification before approval."))
+
+  (action :institutional-food-service-ops/flag-food-safety-concern
+    (:target :institutional-food-service-ops/FoodSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a food-safety issue at a facility, triggering governor review and preventing automatic finalization of safety-clearance decisions."))
+
+  (action :institutional-food-service-ops/render-governor-decision
+    (:target :institutional-food-service-ops/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a governor decision record (commit, hold, or escalate) after completing the proposal-advise-govern-decide pipeline for a service operation."))
+
+  (action :institutional-food-service-ops/verify-service-contract
+    (:target :institutional-food-service-ops/ServiceContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a service contract as independently registered and verified in the store, satisfying the governor's facility-unverified HARD check."))
+
+)
